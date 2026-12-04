@@ -1,6 +1,6 @@
 public class VagaMoto extends Vaga{
 
-    public VagaMoto(boolean ocupado, int numVaga, String tipo) {
+    public VagaMoto( int numVaga) {
         super(false, numVaga, "Moto");
     }
     

@@ -1,6 +1,6 @@
 public class VagaComum extends Vaga{
 
-    public VagaComum(boolean ocupado, int numVaga, String tipo) {
+    public VagaComum(int numVaga) {
         super(false, numVaga, "Comum");
     }
     @Override 

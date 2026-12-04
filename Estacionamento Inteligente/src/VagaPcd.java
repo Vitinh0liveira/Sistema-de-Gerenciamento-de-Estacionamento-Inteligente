@@ -1,6 +1,6 @@
 public class VagaPcd extends Vaga{
 
-    public VagaPcd(boolean ocupado, int numVaga, String tipo) {
+    public VagaPcd(int numVaga) {
         super(false, numVaga, "Pcd");
     }
     @Override 
