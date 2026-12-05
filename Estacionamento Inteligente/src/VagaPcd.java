@@ -1,7 +1,7 @@
 public class VagaPcd extends Vaga{
 
     public VagaPcd(int numVaga) {
-        super(false, numVaga, "Pcd");
+        super(false, numVaga, "PCD");
     }
     @Override 
     public boolean aceita(Veiculo v){
