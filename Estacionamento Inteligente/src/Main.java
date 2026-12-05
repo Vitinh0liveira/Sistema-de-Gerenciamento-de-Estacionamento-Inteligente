@@ -1,19 +1,19 @@
 import java.util.Scanner;
+import java.time.LocalDateTime;
 import java.util.InputMismatchException;
-
-
 
 public class Main {
     public static int lerInt(Scanner sc) {
-    while (true) {
-        try {
-            return sc.nextInt();
-        } catch (InputMismatchException e) {
-            System.out.println("Digite apenas numeros.");
-            sc.next();
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Digite apenas numeros.");
+                sc.next();
+            }
         }
     }
-}
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         Estacionamento estacionamento = new Estacionamento();
@@ -85,33 +85,50 @@ public class Main {
                         veiculo.setCredencialPCD(false);
                     }
                     int vg;
-                    do{
-                            System.out.print("Tipo de vaga (1-COMUM, 2-MOTO,3-PCD): ");
-                            vg = lerInt(sc);
-                            if (vg < 1 || vg > 3) {
-                                System.out.println(" Invalido, tente de novo.");
-                            }
-                        }while (vg<1||vg>3);
-                        String tipoVaga;
-                            if(vg == 1){
-                               tipoVaga = "Comum" ;
-                            }else if(vg == 2){
-                                tipoVaga = "Moto" ;
-                            }else{
-                                tipoVaga = "PCD" ;
-                            }
-                            try{
-                                estacionamento.registrarEntrada(veiculo, tipoVaga);
-                                System.out.println("Entrada registrada com sucesso");
+                    do {
+                        System.out.print("Tipo de vaga (1-COMUM, 2-MOTO,3-PCD): ");
+                        vg = lerInt(sc);
+                        if (vg < 1 || vg > 3) {
+                            System.out.println(" Invalido, tente de novo.");
+                        }
+                    } while (vg < 1 || vg > 3);
+                    String tipoVaga;
+                    if (vg == 1) {
+                        tipoVaga = "Comum";
+                    } else if (vg == 2) {
+                        tipoVaga = "Moto";
+                    } else {
+                        tipoVaga = "PCD";
+                    }
+                    try {
+                        estacionamento.registrarEntrada(veiculo, tipoVaga);
+                        System.out.println("Entrada registrada com sucesso");
 
-                            }catch(EstacionamentoException ex){
-                                System.out.println("Erro: "+ex.getMessage());
-                            }
+                    } catch (EstacionamentoException ex) {
+                        System.out.println("Erro: " + ex.getMessage());
+                    }
 
                     break;
-                case 2:
-                    
+                case 2: {
+                    System.out.print("Placa do veiculo que saiu: ");
+                    String placaSaida = sc.next();
+                    System.out.print("Minutos de permanencia: ");
+                    int minutos = lerInt(sc);
+
+                    RegistroEstacionamento reg = estacionamento.buscarRegistro(placaSaida);
+                    if (reg == null) {
+                        System.out.println("Erro: Nao existe veiculo com essa placa");
+                    } else {
+                        LocalDateTime saida = reg.getEnt().plusMinutes(minutos);
+                        try {
+                            double valor = estacionamento.registrarSaida(placaSaida, saida);
+                            System.out.println("Valor a pagar: R$ " + String.format("%.2f", valor));
+                        } catch (EstacionamentoException ex) {
+                            System.out.println("Erro: " + ex.getMessage());
+                        }
+                    }
                     break;
+                }
                 case 3:
                     estacionamento.mostrarVagasLivres();
                     break;
