@@ -108,14 +108,26 @@ public class Estacionamento {
         return cont;
     }
 
+    public void listarRegistros() {
+        if (qtdRegistros == 0) {
+            System.out.println("Nenhum veículo no estacionamento.");
+            return;
+        }else {
+            System.out.println("Veículos no estacionamento:");
+            for (int i = 0; i < qtdRegistros; i++) {
+                System.out.println(registros[i].exibir());
+            }
+        }
+    }
+
     public void gerarRelatorio() {
-        int totalDePas = qtdSaidas + qtdRegistros ;
+        int totalDePas = qtdSaidas + qtdRegistros;
         System.out.println("RELATORIO ESTACIONAMENTO");
         System.out.println("VAGAS COMUNS: " + contarOcupadas("Comum") + " de 10");
         System.out.println("VAGAS MOTOS: " + contarOcupadas("Moto") + " de 5");
         System.out.println("VAGAS PARA PCD: " + contarOcupadas("PCD") + " de 5");
-        System.out.println("TOTAL DE VEICULOS NO ESTACIONAMENTO: "+qtdRegistros);
-        System.out.println("TOTAL DE VEICULOS QUE PASSARAM PELO ESTACIONAMENTO: "+totalDePas);
+        System.out.println("TOTAL DE VEICULOS NO ESTACIONAMENTO: " + qtdRegistros);
+        System.out.println("TOTAL DE VEICULOS QUE PASSARAM PELO ESTACIONAMENTO: " + totalDePas);
         System.out.println("TOTAL ARRECADADO: R$ " + String.format("%.2f", totalArrecadado));
     }
 
