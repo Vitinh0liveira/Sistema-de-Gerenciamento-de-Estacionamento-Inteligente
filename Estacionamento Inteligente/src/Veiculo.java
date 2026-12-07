@@ -14,8 +14,6 @@ public abstract class Veiculo implements Exibivel{
         return placa;
     }
     
-    
-
     public String getModelo() {
         return modelo;
     }

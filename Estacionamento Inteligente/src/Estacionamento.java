@@ -111,7 +111,6 @@ public class Estacionamento {
     public void listarRegistros() {
         if (qtdRegistros == 0) {
             System.out.println("Nenhum veículo no estacionamento.");
-            return;
         }else {
             System.out.println("Veículos no estacionamento:");
             for (int i = 0; i < qtdRegistros; i++) {

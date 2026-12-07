@@ -7,7 +7,7 @@ public class Main {
         while (true) {
             try {
                 return sc.nextInt();
-            } catch (InputMismatchException e) {
+            } catch (InputMismatchException ex) {
                 System.out.println("Digite apenas numeros.");
                 sc.next();
             }
